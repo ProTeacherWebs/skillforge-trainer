@@ -26,29 +26,29 @@
 - [x] **3.5** Проверка `lint` / `tsc` / `build` и коммит визуальной части.
 
 ## Шаг 4. База данных Neon Postgres, Drizzle ORM и авторизация
-- [ ] **4.1** Создание проекта БД в Neon через CLI, настройка `.env.local` (`DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `AUTH_SECRET`) и подключение Drizzle (`src/db/index.ts`, `drizzle.config.ts`).
-- [ ] **4.2** Описание 9 таблиц схемы в `src/db/schema.ts` и применение миграции в Neon (`drizzle-kit push`).
-- [ ] **4.3** Реализация серверной аутентификации (`scrypt` + `HttpOnly` cookie сессии) и маршрутов `/api/auth/{register,login,logout,me,guest}`.
-- [ ] **4.4** Реализация CRUD API для сценариев (`/api/scenarios`) и профиля с генерацией кода привязки Telegram (`/api/profile`, `/api/profile/telegram-link`).
-- [ ] **4.5** Проверка БД, auth/scenario API, `lint` / `tsc` / `build`.
+- [x] **4.1** Создание проекта БД в Neon через CLI, настройка `.env.local` (`DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `AUTH_SECRET`) и подключение Drizzle (`src/db/index.ts`, `drizzle.config.ts`).
+- [x] **4.2** Описание 9 таблиц схемы в `src/db/schema.ts` и применение миграции в Neon (`drizzle-kit push`).
+- [x] **4.3** Реализация серверной аутентификации (`scrypt` + `HttpOnly` cookie сессии) и маршрутов `/api/auth/{register,login,logout,me,guest}`.
+- [x] **4.4** Реализация CRUD API для сценариев (`/api/scenarios`) и профиля с генерацией кода привязки Telegram (`/api/profile`, `/api/profile/telegram-link`).
+- [x] **4.5** Проверка БД, auth/scenario API, `lint` / `tsc` / `build`.
 
 ## Шаг 5. AI-движок, сессии тренировок, голосовой ввод и аналитика
-- [ ] **5.1** Реализация серверного AI-клиента (`src/lib/ai/client.ts`) с каскадом бесплатных провайдеров (Groq -> Gemini -> OpenRouter), Zod-валидацией и автоповтором JSON.
-- [ ] **5.2** Написание системных промптов и Zod-схем (`src/lib/ai/prompts.ts`, `src/lib/ai/schemas.ts`) под 12 методик продаж, 5 форматов собеседований, разбор вакансий и план обучения.
-- [ ] **5.3** Реализация API тренировок (`/api/sessions`, `/api/sessions/[id]`, `respond`, `hint`, `finish`) и алгоритма адаптивной сложности (`src/lib/adaptive.ts`).
-- [ ] **5.4** Реализация API аналитики (`/api/dashboard`), работы над ошибками (`/api/mistakes`), AI-плана обучения (`/api/learning-plan`) и распознавания голоса (`/api/speech/transcribe`).
-- [ ] **5.5** Подключение всех страниц интерфейса к реальным API Neon + AI, удаление временных превью-данных, проверка `lint` / `tsc` / `build`.
+- [x] **5.1** Реализация серверного AI-клиента (`src/lib/ai/client.ts`) с каскадом бесплатных провайдеров (Groq -> Gemini -> OpenRouter), Zod-валидацией и автоповтором JSON.
+- [x] **5.2** Написание системных промптов и Zod-схем (`src/lib/ai/prompts.ts`, `src/lib/ai/schemas.ts`) под 12 методик продаж, 5 форматов собеседований, разбор вакансий и план обучения.
+- [x] **5.3** Реализация API тренировок (`/api/sessions`, `/api/sessions/[id]`, `respond`, `hint`, `finish`) и алгоритма адаптивной сложности (`src/lib/adaptive.ts`).
+- [x] **5.4** Реализация API аналитики (`/api/dashboard`), работы над ошибками (`/api/mistakes`), AI-плана обучения (`/api/learning-plan`) и распознавания голоса (`/api/speech/transcribe`).
+- [x] **5.5** Подключение всех страниц интерфейса к реальным API Neon + AI, удаление временных превью-данных, проверка `lint` / `tsc` / `build`.
 
 ## Шаг 6. Telegram-бот (webhook + polling) и открытое API конструктора резюме
-- [ ] **6.1** Реализация движка Telegram-бота (`src/lib/telegram/*`) полностью на inline-кнопках: выбор направления/своей темы/конкретного навыка, подсказка, следующий вопрос, завершение с итогами, голосовые сообщения, deep-link из конструктора резюме и привязка аккаунта.
-- [ ] **6.2** Реализация webhook (`/api/telegram/webhook`, `/api/telegram/setup`) для Vercel и скрипта локального polling (`scripts/telegram-polling.ts`).
-- [ ] **6.3** Реализация открытого CORS API конструктора резюме (`POST /api/v1/resume-bridge`, `GET /api/v1/resume-bridge/[code]`, `POST /api/v1/resume-bridge/[code]/start`) с выдачей коротких ссылок на веб-тренажёр и Telegram-бота.
-- [ ] **6.4** Подключение страниц `/r/[code]` и `/integrations` к реальным эндпоинтам и БД.
-- [ ] **6.5** Тестирование webhook и API резюме, проверка `lint` / `tsc` / `build`.
+- [x] **6.1** Реализация движка Telegram-бота (`src/lib/telegram/*`) полностью на inline-кнопках: выбор направления/своей темы/конкретного навыка, подсказка, следующий вопрос, завершение с итогами, голосовые сообщения, deep-link из конструктора резюме и привязка аккаунта.
+- [x] **6.2** Реализация webhook (`/api/telegram/webhook`, `/api/telegram/setup`) для Vercel и скрипта локального polling (`scripts/telegram-polling.ts`).
+- [x] **6.3** Реализация открытого CORS API конструктора резюме (`POST /api/v1/resume-bridge`, `GET /api/v1/resume-bridge/[code]`, `POST /api/v1/resume-bridge/[code]/start`) с выдачей коротких ссылок на веб-тренажёр и Telegram-бота.
+- [x] **6.4** Подключение страниц `/r/[code]` и `/integrations` к реальным эндпоинтам и БД.
+- [x] **6.5** Тестирование webhook и API резюме, проверка `lint` / `tsc` / `build`.
 
 ## Шаг 7. Верификация, тестирование, инструкции и финализация
-- [ ] **7.1** Проведение интеграционных/E2E-проверок: все маршруты, auth, CRUD сценариев, open API резюме, webhook Telegram, светлая/тёмная темы и адаптив 375px–1440px.
-- [ ] **7.2** Написание подробного `README.md` с пошаговыми инструкциями со всеми кликами по настройке Groq/Gemini, Telegram BotFather, Neon и деплою на Vercel.
-- [ ] **7.3** Финальная проверка `lint` / `tsc` / `build`, обновление `tasks.md` и `CHECKPOINT.md`, финальный коммит и `git push origin main`.
-- [ ] **7.4** Проверка корректности отображения всех файлов и подготовка итогового отчёта пользователю.
-- [ ] **7.5** Передача готового проекта и инструкций по запуску/деплою.
+- [x] **7.1** Проведение интеграционных/E2E-проверок: все маршруты, auth, CRUD сценариев, open API резюме, webhook Telegram, светлая/тёмная темы и адаптив 375px–1440px.
+- [x] **7.2** Написание подробного `README.md` с пошаговыми инструкциями со всеми кликами по настройке Groq/Gemini, Telegram BotFather, Neon и деплою на Vercel.
+- [x] **7.3** Финальная проверка `lint` / `tsc` / `build`, обновление `tasks.md` и `CHECKPOINT.md`, финальный коммит и `git push origin main`.
+- [x] **7.4** Проверка корректности отображения всех файлов и подготовка итогового отчёта пользователю.
+- [x] **7.5** Передача готового проекта и инструкций по запуску/деплою.
