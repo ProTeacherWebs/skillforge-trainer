@@ -28,7 +28,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select } from "@/components/ui/select";
 import { Tabs } from "@/components/ui/tabs";
 import { useToast } from "@/components/ui/toast";
-import { cn } from "@/lib/utils";
+import { cn, formatDifficultyLabel } from "@/lib/utils";
 
 interface InterviewSetupProps {
   initialTab?: string;
@@ -436,8 +436,8 @@ export function InterviewSetup({
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-secondary">Уровень:</span>
-                <span className="font-mono font-medium text-primary uppercase">
-                  {difficulty}
+                <span className="font-medium text-primary">
+                  {formatDifficultyLabel(difficulty)}
                 </span>
               </div>
               <div className="flex justify-between gap-2">

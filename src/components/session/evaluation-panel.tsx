@@ -138,7 +138,7 @@ export function EvaluationPanel({
         <CardContent className="space-y-4 pt-5">
           {evaluation.strengths.length > 0 && (
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-success">
+              <p className="text-xs font-semibold text-success">
                 Сильные стороны
               </p>
               <ul className="space-y-1 text-xs text-primary">
@@ -154,7 +154,7 @@ export function EvaluationPanel({
 
           {evaluation.weaknesses.length > 0 && (
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-warning">
+              <p className="text-xs font-semibold text-warning">
                 Точки роста
               </p>
               <ul className="space-y-1 text-xs text-primary">
@@ -170,7 +170,7 @@ export function EvaluationPanel({
 
           {evaluation.recommendations.length > 0 && (
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
+              <p className="text-xs font-semibold text-secondary">
                 Рекомендации
               </p>
               <ul className="list-disc space-y-1 pl-4 text-xs text-secondary">

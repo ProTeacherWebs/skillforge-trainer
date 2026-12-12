@@ -367,7 +367,7 @@ export function SalesSetup({
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+              <p className="text-xs font-medium text-secondary">
                 Шаги оценки AI
               </p>
               <div className="space-y-2">

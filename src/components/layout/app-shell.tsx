@@ -94,7 +94,7 @@ function SidebarContent({
           </div>
           <div className="flex flex-col leading-tight">
             <span className="text-sm font-bold tracking-tight">SkillForge</span>
-            <span className="font-mono text-[11px] text-muted">
+            <span className="text-[11px] text-muted">
               AI-тренажёр
             </span>
           </div>
@@ -105,7 +105,7 @@ function SidebarContent({
             const items = NAV_ITEMS.filter((i) => i.group === group);
             return (
               <div key={group} className="flex flex-col gap-1">
-                <span className="px-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted">
+                <span className="px-2.5 text-xs font-medium text-muted">
                   {GROUP_LABELS[group]}
                 </span>
                 {items.map((item) => {
@@ -215,9 +215,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           setUser(data.user);
         }
       })
-      .catch(() => {
-        // Auth endpoint is wired in Step 4; ignore quietly during initial steps
-      });
+      .catch(() => {});
     return () => {
       active = false;
     };

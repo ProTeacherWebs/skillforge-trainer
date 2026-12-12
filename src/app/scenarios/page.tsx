@@ -26,6 +26,7 @@ import { Select } from "@/components/ui/select";
 import { Modal } from "@/components/ui/modal";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
+import { formatDifficultyLabel } from "@/lib/utils";
 
 export default function ScenariosPage() {
   const { notify } = useToast();
@@ -182,8 +183,8 @@ export default function ScenariosPage() {
                         {sc.methodology}
                       </Badge>
                     )}
-                    <Badge variant="default" className="font-mono uppercase">
-                      {sc.difficulty}
+                    <Badge variant="default">
+                      {formatDifficultyLabel(sc.difficulty)}
                     </Badge>
                   </div>
                   <button

@@ -24,6 +24,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { formatDifficultyLabel } from "@/lib/utils";
 
 export interface DashboardPayload {
   kpis: {
@@ -99,8 +100,8 @@ export function DashboardView() {
   return (
     <div className="space-y-6 pb-10">
       {/* KPI Strip */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card className="p-5">
+      <div className="grid grid-cols-1 divide-y divide-border rounded-xl border border-border bg-surface sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
+        <div className="p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-secondary">
               Завершено тренировок
@@ -113,9 +114,9 @@ export function DashboardView() {
           <p className="mt-1 text-xs text-muted">
             Всего начато: {kpis.totalSessions}
           </p>
-        </Card>
+        </div>
 
-        <Card className="p-5">
+        <div className="p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-secondary">
               Средний балл
@@ -127,9 +128,9 @@ export function DashboardView() {
             <span className="text-base font-normal text-muted">/100</span>
           </p>
           <p className="mt-1 text-xs text-muted">По завершённым сессиям</p>
-        </Card>
+        </div>
 
-        <Card className="p-5">
+        <div className="p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-secondary">
               Серия активности
@@ -141,9 +142,9 @@ export function DashboardView() {
             <span className="ml-1 text-sm font-normal text-muted">дн.</span>
           </p>
           <p className="mt-1 text-xs text-muted">Регулярная практика</p>
-        </Card>
+        </div>
 
-        <Card className="p-5">
+        <div className="p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-secondary">
               Тем на повторении
@@ -155,18 +156,19 @@ export function DashboardView() {
           </p>
           <Link
             href="/mistakes"
-            className="mt-1 inline-block text-xs font-medium text-accent hover:underline"
+            className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
           >
-            Перейти к ошибкам →
+            Перейти к ошибкам
+            <ArrowRight className="h-3 w-3" />
           </Link>
-        </Card>
+        </div>
       </div>
 
       {/* Adaptive Difficulty Status */}
       <Card className="p-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
               <Sparkle className="h-5 w-5" weight="fill" />
             </div>
             <div>
@@ -174,8 +176,10 @@ export function DashboardView() {
                 <p className="text-sm font-semibold text-primary">
                   Адаптивная сложность
                 </p>
-                <Badge variant="accent" className="font-mono uppercase">
-                  {data?.adaptive.recommendedDifficulty ?? "middle"}
+                <Badge variant="accent">
+                  {formatDifficultyLabel(
+                    data?.adaptive.recommendedDifficulty ?? "middle"
+                  )}
                 </Badge>
               </div>
               <p className="mt-0.5 text-xs text-secondary">

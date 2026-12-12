@@ -49,7 +49,7 @@ export default function KnowledgeBasePage() {
           База знаний
         </h1>
         <p className="text-sm text-secondary">
-          Теория всех 12 методик продаж, техники собеседований и практические примеры «слабо → сильно»
+          Теория всех 12 методик продаж, техники собеседований и практические примеры «до и после»
         </p>
       </div>
 
@@ -85,7 +85,7 @@ export default function KnowledgeBasePage() {
                     <Badge variant="accent" className="font-mono">
                       {m.code}
                     </Badge>
-                    <span className="font-mono text-[11px] text-muted">
+                    <span className="text-xs text-muted">
                       {m.expansion}
                     </span>
                   </div>
@@ -94,7 +94,7 @@ export default function KnowledgeBasePage() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-1.5">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+                    <p className="text-xs font-medium text-secondary">
                       Структура
                     </p>
                     <div className="space-y-1.5">

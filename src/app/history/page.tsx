@@ -15,7 +15,11 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatRuDate, getScoreColorClass } from "@/lib/utils";
+import {
+  formatDifficultyLabel,
+  formatRuDate,
+  getScoreColorClass,
+} from "@/lib/utils";
 
 export default function HistoryPage() {
   const [loading, setLoading] = React.useState(true);
@@ -160,13 +164,18 @@ export default function HistoryPage() {
                   </div>
                   <p className="text-sm font-semibold text-primary">
                     {s.direction === "sales"
-                      ? `${s.methodology ?? "Продажи"} · ${s.businessSphere ?? "Бизнес"}`
+                      ? `${s.methodology ?? "Продажи"} — ${s.businessSphere ?? "Бизнес"}`
                       : `${s.specialization ?? s.domain ?? "Собеседование"}`}
                   </p>
-                  <p className="text-xs text-secondary">
-                    {formatRuDate(s.createdAt)} · Сложность:{" "}
-                    <span className="font-mono uppercase">{s.difficulty}</span>
-                  </p>
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-secondary">
+                    <span>{formatRuDate(s.createdAt)}</span>
+                    <span>
+                      Уровень:{" "}
+                      <span className="font-medium text-primary">
+                        {formatDifficultyLabel(s.difficulty)}
+                      </span>
+                    </span>
+                  </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-4 sm:justify-end">

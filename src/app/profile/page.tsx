@@ -196,7 +196,7 @@ export default function ProfilePage() {
                   href="/register"
                   className="text-xs font-semibold text-accent hover:underline"
                 >
-                  Зарегистрироваться с email, чтобы не потерять прогресс →
+                  Зарегистрироваться с email, чтобы не потерять прогресс
                 </Link>
               )}
               <Button variant="outline" size="sm" onClick={() => void handleLogout()}>
@@ -311,7 +311,7 @@ export default function ProfilePage() {
                         rel="noreferrer"
                         className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-accent px-3 text-xs font-medium text-accent-fg hover:bg-accent-hover"
                       >
-                        Открыть бота →
+                        Открыть бота
                       </a>
                     )}
                   </div>

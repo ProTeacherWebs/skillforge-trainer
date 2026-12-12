@@ -21,7 +21,7 @@ export function Tabs({ items, value, onChange, className }: TabsProps) {
     <div
       role="tablist"
       className={cn(
-        "inline-flex flex-wrap items-center gap-1 rounded-xl border border-border bg-subtle p-1",
+        "inline-flex flex-wrap items-center gap-1 rounded-lg border border-border bg-subtle p-1",
         className
       )}
     >
@@ -35,7 +35,7 @@ export function Tabs({ items, value, onChange, className }: TabsProps) {
             aria-selected={active}
             onClick={() => onChange(item.value)}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer",
+              "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer",
               active
                 ? "bg-surface text-primary shadow-xs"
                 : "text-secondary hover:text-primary"

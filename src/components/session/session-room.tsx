@@ -25,7 +25,7 @@ import { ScoreRing } from "@/components/ui/score-ring";
 import { useToast } from "@/components/ui/toast";
 import { VoiceInput } from "@/components/session/voice-input";
 import { EvaluationPanel } from "@/components/session/evaluation-panel";
-import { cn, formatDuration } from "@/lib/utils";
+import { cn, formatDifficultyLabel, formatDuration } from "@/lib/utils";
 
 interface SessionRoomProps {
   sessionId: string;
@@ -279,14 +279,16 @@ export function SessionRoom({ sessionId }: SessionRoomProps) {
           {session.specialization && (
             <Badge variant="outline">{session.specialization}</Badge>
           )}
-          <Badge variant="default" className="font-mono uppercase">
-            {session.difficulty}
+          <Badge variant="default">
+            {formatDifficultyLabel(session.difficulty)}
           </Badge>
           {session.isExamMode && (
-            <Badge variant="warning">
+            <Badge variant="warning" className="gap-1.5">
               <Timer className="h-3.5 w-3.5" />
-              Экзамен
-              {remainingSec !== null && ` · ${formatDuration(remainingSec)}`}
+              <span>Экзамен</span>
+              {remainingSec !== null && (
+                <span className="font-mono">{formatDuration(remainingSec)}</span>
+              )}
             </Badge>
           )}
         </div>
@@ -325,13 +327,13 @@ export function SessionRoom({ sessionId }: SessionRoomProps) {
                   href="/mistakes"
                   className="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-primary hover:bg-subtle"
                 >
-                  Работа над ошибками →
+                  Работа над ошибками
                 </Link>
                 <Link
                   href="/dashboard"
                   className="rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-accent-fg hover:bg-accent-hover"
                 >
-                  В дашборд →
+                  В дашборд
                 </Link>
               </div>
             </div>
@@ -363,7 +365,7 @@ export function SessionRoom({ sessionId }: SessionRoomProps) {
                   )}
                 >
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-secondary">
+                    <span className="text-xs font-medium text-secondary">
                       {isUser
                         ? `Ваш ответ${msg.inputMode === "voice" ? " (голос)" : ""}`
                         : session.direction === "sales"
@@ -374,9 +376,12 @@ export function SessionRoom({ sessionId }: SessionRoomProps) {
                       <button
                         type="button"
                         onClick={() => setSelectedEvaluation(msg.evaluation)}
-                        className="rounded-lg border border-border bg-subtle px-2 py-0.5 font-mono text-xs font-semibold text-primary hover:border-accent cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-border bg-subtle px-2 py-0.5 text-xs font-medium text-primary hover:border-accent cursor-pointer"
                       >
-                        {msg.evaluation.score}/100 · Разбор
+                        <span className="font-mono font-semibold">
+                          {msg.evaluation.score}/100
+                        </span>
+                        <span className="text-secondary">Разбор</span>
                       </button>
                     )}
                   </div>

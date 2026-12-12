@@ -34,3 +34,20 @@ export function formatDuration(seconds: number): string {
   const secs = Math.max(0, seconds) % 60;
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
+
+export function formatDifficultyLabel(level: string): string {
+  switch (level) {
+    case "junior":
+      return "Junior";
+    case "middle":
+      return "Middle";
+    case "senior":
+      return "Senior";
+    case "lead":
+      return "Lead";
+    case "adaptive":
+      return "Адаптивный";
+    default:
+      return level;
+  }
+}
