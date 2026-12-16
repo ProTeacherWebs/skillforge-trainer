@@ -8,7 +8,7 @@
 - **Валидация**: `zod`
 - **AI-провайдеры (бесплатные уровни, серверная оркестрация)**:
   1. Groq API (`llama-3.3-70b-versatile` для диалога/оценки, `whisper-large-v3-turbo` для транскрибации речи)
-  2. Google Gemini API (`gemini-2.5-flash` с `responseMimeType: "application/json"`)
+  2. Google Gemini API (`gemini-3.5-flash-lite` с `responseMimeType: "application/json"`)
   3. OpenRouter API (резервный бесплатный пул моделей)
 - **Telegram-бот**: нативный HTTPS-клиент к Telegram Bot API (без тяжёлых Node-only библиотек) — Webhook `POST /api/telegram/webhook` для Vercel + `scripts/telegram-polling.ts` для локального запуска.
 
